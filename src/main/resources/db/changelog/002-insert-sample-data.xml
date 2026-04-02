@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+        http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="004-insert-sample-producers" author="Mateusz">
+        <insert tableName="producers">
+            <column name="id" valueNumeric="1"/>
+            <column name="name" value="Samsung"/>
+            <column name="country" value="South Korea"/>
+        </insert>
+
+        <insert tableName="producers">
+            <column name="id" valueNumeric="2"/>
+            <column name="name" value="Dell"/>
+            <column name="country" value="USA"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="005-insert-sample-products" author="Mateusz">
+        <insert tableName="products">
+            <column name="id" valueNumeric="1"/>
+            <column name="name" value="Samsung Galaxy S21"/>
+            <column name="description" value="Flagship smartphone from Samsung with powerful performance and advanced features."/>
+            <column name="price" valueNumeric="799.99"/>
+            <column name="producer_id" valueNumeric="1"/>
+        </insert>
+
+        <insert tableName="products">
+            <column name="id" valueNumeric="2"/>
+            <column name="name" value="Dell XPS 15"/>
+            <column name="description" value="High-end ultrabook from Dell with sleek design and excellent performance."/>
+            <column name="price" valueNumeric="8999.99"/>
+            <column name="producer_id" valueNumeric="2"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="006-insert-sample-product-attributes" author="Mateusz">
+        <insert tableName="product_attributes">
+            <column name="product_id" valueNumeric="1"/>
+            <column name="attribute_name" value="Color"/>
+            <column name="attribute_value" value="Phantom Gray"/>
+        </insert>
+
+        <insert tableName="product_attributes">
+            <column name="product_id" valueNumeric="1"/>
+            <column name="attribute_name" value="Storage"/>
+            <column name="attribute_value" value="128GB"/>
+        </insert>
+
+        <insert tableName="product_attributes">
+            <column name="product_id" valueNumeric="2"/>
+            <column name="attribute_name" value="RAM"/>
+            <column name="attribute_value" value="16GB"/>
+        </insert>
+
+        <insert tableName="product_attributes">
+            <column name="product_id" valueNumeric="2"/>
+            <column name="attribute_name" value="Processor"/>
+            <column name="attribute_value" value="Intel Core i7"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="007-reset-products-identity" author="Mateusz">
+        <sql>ALTER TABLE products ALTER COLUMN id RESTART WITH 3;</sql>
+    </changeSet>
+
+    <changeSet id="008-reset-producers-identity" author="Mateusz">
+        <sql>ALTER TABLE producers ALTER COLUMN id RESTART WITH 3;</sql>
+    </changeSet>
+
+    <changeSet id="009-reset-product-attributes-identity" author="Mateusz">
+        <sql>ALTER TABLE product_attributes ALTER COLUMN id RESTART WITH 5;</sql>
+    </changeSet>
+</databaseChangeLog>
